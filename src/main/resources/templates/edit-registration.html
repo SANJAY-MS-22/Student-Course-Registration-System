@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    
+    <h1>Edit Student Registration</h1>
+    
+	<p style="text-align:center;">
+	    Update the registration details below.
+	</p>
+
+    <form action="/update-registration" method="post">
+
+        <input type="hidden" name="registrationId"
+               th:value="${registration.registrationId}">
+
+        <label>Select Student:</label>
+        <select name="studentId" required>
+            <option th:each="student : ${students}"
+                    th:value="${student.studentId}"
+                    th:text="${student.studentName}"
+                    th:selected="${student.studentId == registration.student.studentId}">
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>Select Course:</label>
+        <select name="courseId" required>
+            <option th:each="course : ${courses}"
+                    th:value="${course.courseId}"
+                    th:text="${course.courseName}"
+                    th:selected="${course.courseId == registration.course.courseId}">
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>Registration Date:</label>
+        <input type="date" name="registrationDate"
+               th:value="${registration.registrationDate}" required>
+
+        <br><br>
+
+        <label>Amount Paid:</label>
+        <input type="number" name="amountPaid" step="0.01"
+               th:value="${registration.amountPaid}" required>
+
+        <br><br>
+
+        <label>Status:</label>
+        <select name="status" required>
+            <option value="Pending"
+                    th:selected="${registration.status == 'Pending'}">Pending</option>
+            <option value="Completed"
+                    th:selected="${registration.status == 'Completed'}">Completed</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Update Registration</button>
+
+    </form>
+
+</body>
+</html>

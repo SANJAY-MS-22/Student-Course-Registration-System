@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Student Course Registration</h1>
+    
+    <p th:if="${successMessage}"
+	   th:text="${successMessage}"
+	   style="color:green; text-align:center; font-weight:bold;">
+	</p>
+	
+	<p th:if="${errorMessage}"
+	   th:text="${errorMessage}"
+	   style="color:red; text-align:center; font-weight:bold;">
+	</p>
+    
+    <div class="dashboard">
+    	<div class="card">
+	        <h3>Total Students</h3>
+	        <h2 th:text="${totalStudents}"></h2>
+	    </div>
+	
+	    <div class="card">
+	        <h3>Total Courses</h3>
+	        <h2 th:text="${totalCourses}"></h2>
+	    </div>
+	
+	    <div class="card">
+	        <h3>Total Registrations</h3>
+	        <h2 th:text="${totalRegistrations}"></h2>
+	    </div>
+	</div>
+    
+    <p style="text-align:center; margin:20px;">
+	    <a href="/registration-report">View All Registrations</a>
+	</p>
+
+    <form action="/register" method="post">
+
+        <label>Select Student:</label>
+        <select name="studentId" required>
+            <option value="">-- Select Student --</option>
+            <option th:each="student : ${students}"
+                    th:value="${student.studentId}"
+                    th:text="${student.studentName}">
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>Select Course:</label>
+        <select name="courseId" required>
+            <option value="">-- Select Course --</option>
+            <option th:each="course : ${courses}"
+                    th:value="${course.courseId}"
+                    th:text="${course.courseName}">
+            </option>
+        </select>
+        
+        
+<br><br>
+
+<label>Registration Date:</label>
+<input type="date" name="registrationDate" required>
+
+<br><br>
+
+<label>Amount Paid:</label>
+<input type="number" name="amountPaid" step="0.01" min="0.01" required>
+
+<br><br>
+
+<label>Registration Status:</label>
+<select name="status" required>
+    <option value="">-- Select Status --</option>
+    <option value="Pending">Pending</option>
+    <option value="Completed">Completed</option>
+</select>
+
+<br><br>
+
+<button type="submit">Submit Registration</button>
+        
+
+    </form>
+
+</body>
+</html>
