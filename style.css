@@ -1,0 +1,271 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    margin: 0;
+    padding: 0;
+    color: #172033;
+}
+
+h1 {
+    background: #0753a6;
+    color: white;
+    text-align: left;
+    padding: 25px 35px;
+    margin: 0;
+    font-size: 28px;
+}
+
+h2 {
+    text-align: center;
+    color: #0753a6;
+    margin: 30px 0 15px;
+}
+
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px auto;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 220px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.card h3 {
+    color: #475569;
+    font-size: 16px;
+}
+
+.card h2 {
+    color: #0753a6;
+    font-size: 30px;
+}
+
+form {
+    background: white;
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+label {
+    display: block;
+    margin: 12px 0 7px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input[readonly] {
+    background: #edf2f7;
+}
+
+button {
+    padding: 13px 25px;
+    background: #0753c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #06449c;
+}
+
+form button {
+    display: block;
+    margin: 20px auto 0;
+}
+
+table {
+    width: 94%;
+    margin: 25px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+th {
+    background: #0753a6;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f1f5f9;
+}
+
+a {
+    color: #0753c7;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    form {
+        width: 95%;
+        padding: 18px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-column label {
+    margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.edit-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 5px;
+    margin-right: 5px;
+}
+
+.delete-btn {
+    display: inline-block;
+    background: #dc2626;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 5px;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    color: white;
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 94%;
+    max-width: 1100px;
+    margin: 10px auto 20px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.filter-form input,
+.filter-form select {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 9px;
+    font-size: 13px;
+}
+
+.filter-form button {
+    padding: 9px 18px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.reset-btn {
+    background: #64748b;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.reset-btn:hover {
+    color: white;
+    text-decoration: none;
+    background: #475569;
+}
+
+@media (max-width: 700px) {
+    .filter-form {
+        flex-wrap: wrap;
+    }
+
+    .filter-form input,
+    .filter-form select {
+        flex: 1 1 100%;
+    }
+}

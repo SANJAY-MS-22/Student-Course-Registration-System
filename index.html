@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h1>Student Course Registration</h1>
+    
+    <p th:if="${successMessage}"
+	   th:text="${successMessage}"
+	   style="color:green; text-align:center; font-weight:bold;">
+	</p>
+	
+	<p th:if="${errorMessage}"
+	   th:text="${errorMessage}"
+	   style="color:red; text-align:center; font-weight:bold;">
+	</p>
+    
+
+		<form action="/register" method="post">
+		
+		    <div class="form-grid">
+		
+		        <!-- LEFT COLUMN: STUDENT DETAILS -->
+		        <div class="form-column">
+		
+		            <label>Student Name:</label>
+		            <select name="studentId" id="studentDropdown" required>
+		                <option value="">-- Select Student --</option>
+		                <option th:each="student : ${students}"
+		                        th:value="${student.studentId}"
+		                        th:text="${student.studentName}"
+		                        th:data-email="${student.email}"
+		                        th:data-phone="${student.phone}">
+		                </option>
+		            </select>
+		
+		            <label>Email Address:</label>
+		            <input type="email" id="studentEmail" readonly
+		                   placeholder="Student email will appear here">
+		
+		            <label>Phone Number:</label>
+		            <input type="text" id="studentPhone" readonly
+		                   placeholder="Student phone will appear here">
+		
+		        </div>
+		
+		        <!-- RIGHT COLUMN: COURSE AND REGISTRATION -->
+		        <div class="form-column">
+		
+		            <label>Course:</label>
+		            <select name="courseId" id="courseDropdown" required>
+		                <option value="">-- Select Course --</option>
+		                <option th:each="course : ${courses}"
+		                        th:value="${course.courseId}"
+		                        th:text="${course.courseName}"
+		                        th:data-fee="${course.courseFee}"
+		                        th:data-duration="${course.durationMonths}">
+		                </option>
+		            </select>
+		
+		            <label>Course Fee:</label>
+		            <input type="text" id="courseFee" readonly
+		                   placeholder="Course fee will appear here">
+		
+		            <label>Course Duration:</label>
+		            <input type="text" id="courseDuration" readonly
+		                   placeholder="Course duration will appear here">
+		
+		            <label>Registration Date:</label>
+		            <input type="date" name="registrationDate" required>
+		
+		            <label>Amount Paid:</label>
+		            <input type="number" name="amountPaid"
+		                   step="0.01" min="0.01" required>
+		
+		            <label>Registration Status:</label>
+		            <select name="status" required>
+		                <option value="">-- Select Status --</option>
+		                <option value="Pending">Pending</option>
+		                <option value="Completed">Completed</option>
+		            </select>
+		
+		        </div>
+		
+		    </div>
+		
+		    <button type="submit">Submit Registration</button>
+		
+		</form>
+
+    
+    <h2 style="text-align:center;">Registration Details</h2>
+    
+    <form action="/" method="get" class="filter-form">
+
+    <input type="text"
+           name="studentName"
+           placeholder="Search student..."
+           th:value="${studentName}">
+
+    <select name="courseName">
+        <option value="">All Courses</option>
+        <option th:each="course : ${courses}"
+                th:value="${course.courseName}"
+                th:text="${course.courseName}"
+                th:selected="${selectedCourse == course.courseName}">
+        </option>
+    </select>
+
+    <select name="status">
+        <option value="">All Status</option>
+        <option value="Pending" th:selected="${selectedStatus == 'Pending'}">Pending</option>
+        <option value="Completed" th:selected="${selectedStatus == 'Completed'}">Completed</option>
+    </select>
+
+    <button type="submit">Search</button>
+    <a href="/" class="reset-btn">Reset</a>
+
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Registration ID</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Registration Date</th>
+            <th>Status</th>
+            <th>Amount Paid</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="registration : ${registrations}">
+            <td th:text="${registration.registrationId}"></td>
+            <td th:text="${registration.student.studentName}"></td>
+            <td th:text="${registration.course.courseName}"></td>
+            <td th:text="${registration.registrationDate}"></td>
+            <td>
+			    <span th:text="${registration.status}"
+			          th:class="${registration.status == 'Completed'} ? 'status-completed' : 'status-pending'">
+			    </span>
+			</td>
+			<td th:text="${registration.amountPaid}"></td>
+            <td>
+			    <a class="edit-btn"
+			       th:href="@{/edit-registration(id=${registration.registrationId})}">
+			        Edit
+			    </a>
+			
+			    <a class="delete-btn"
+			       th:href="@{/delete-registration(id=${registration.registrationId})}"
+			       onclick="return confirm('Are you sure you want to delete?')">
+			        Delete
+			    </a>
+			</td>
+        </tr>
+    </tbody>
+</table>
+
+
+    
+    <script>
+	document.getElementById("studentDropdown").addEventListener("change", function() {
+	
+	    const selectedOption = this.options[this.selectedIndex];
+	
+	    document.getElementById("studentEmail").value =
+	        selectedOption.getAttribute("data-email") || "";
+	
+	    document.getElementById("studentPhone").value =
+	        selectedOption.getAttribute("data-phone") || "";
+	
+	});
+	
+	document.getElementById("courseDropdown").addEventListener("change", function() {
+
+	    const selectedOption = this.options[this.selectedIndex];
+
+	    document.getElementById("courseFee").value =
+	        selectedOption.getAttribute("data-fee") || "";
+
+	    document.getElementById("courseDuration").value =
+	        selectedOption.getAttribute("data-duration")
+	        ? selectedOption.getAttribute("data-duration") + " Months"
+	        : "";
+
+	});
+	</script>
+
+</body>
+</html>
